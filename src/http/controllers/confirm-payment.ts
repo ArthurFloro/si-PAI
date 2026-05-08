@@ -1,6 +1,6 @@
 import type { FastifyReply, FastifyRequest } from 'fastify'
 import { z } from 'zod'
-import { knex } from '../../database/database.js'
+import { setupKnex } from '../../database/database.js'
 import { ConfirmPaymentService } from '../../services/ConfirmPaymentService.js'
 
 export async function confirmPayment(
@@ -13,8 +13,8 @@ export async function confirmPayment(
 
   const { id } = confirmPaymentParamsSchema.parse(request.params)
 
-  const confirmPaymentService = new ConfirmPaymentService(knex)
-  
+  const confirmPaymentService = new ConfirmPaymentService(setupKnex)
+
   await confirmPaymentService.execute({ paymentId: id })
 
   return reply.status(204).send()

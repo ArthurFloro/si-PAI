@@ -1,5 +1,5 @@
 import type { FastifyReply, FastifyRequest } from 'fastify'
-import { knex } from '../../database/database.js'
+import { setupKnex } from '../../database/database.js'
 import { CreatePaymentService } from '../../services/create-payment-service.js'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -40,7 +40,7 @@ export async function createPayment(
   const receiptUrl = `/uploads/${fileName}`
 
   // Chamar o service
-  const createPaymentService = new CreatePaymentService(knex)
+  const createPaymentService = new CreatePaymentService(setupKnex)
 
   // request.user vem do verifyJWT
   const payment = await createPaymentService.execute({

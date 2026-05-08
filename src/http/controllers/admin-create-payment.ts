@@ -1,6 +1,6 @@
 import type { FastifyReply, FastifyRequest } from 'fastify'
 import { z } from 'zod'
-import { knex } from '../../database/database.js'
+import { setupKnex } from '../../database/database.js'
 import { CreatePaymentService } from '../../services/create-payment-service.js'
 
 export async function adminCreatePayment(
@@ -15,15 +15,15 @@ export async function adminCreatePayment(
   const { userId, month } = adminCreatePaymentSchema.parse(request.body)
 
   // Chamar o service, sem receiptUrl pois é registro manual pelo admin
-  const createPaymentService = new CreatePaymentService(knex)
-  
+  const createPaymentService = new CreatePaymentService(setupKnex)
+
   const payment = await createPaymentService.execute({
     userId,
     month,
   })
 
   // Como o admin que lançou, já podemos confirmar automaticamente
-  await knex('payments')
+  await setupKnex('payments')
     .where({ id: payment.id })
     .update({ is_confirmed: true })
 

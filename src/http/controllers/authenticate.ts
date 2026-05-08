@@ -1,7 +1,7 @@
 import type { FastifyReply, FastifyRequest } from 'fastify'
 import { z } from 'zod'
 import bcrypt from 'bcryptjs'
-import { knex } from '../../database/database.js'
+import { setupKnex } from '../../database/database.js'
 
 export async function authenticate(
   request: FastifyRequest,
@@ -14,7 +14,7 @@ export async function authenticate(
 
   const { name, password } = authenticateBodySchema.parse(request.body)
 
-  const user = await knex('users').where({ name }).first()
+  const user = await setupKnex('users').where({ name }).first()
 
   if (!user) {
     return reply.status(401).send({ message: 'Credenciais inválidas.' })

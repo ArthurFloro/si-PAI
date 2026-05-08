@@ -1,4 +1,4 @@
-import { knex as setupKnex } from 'knex'
+import knex from 'knex'
 import knexConfig from '../../knexfile.js'
 
 const config =
@@ -6,4 +6,4 @@ const config =
     ? knexConfig.production
     : knexConfig.development
 
-export const knex = setupKnex(config)
+export const setupKnex = knex(config)
