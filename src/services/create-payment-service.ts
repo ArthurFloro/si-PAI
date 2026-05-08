@@ -1,9 +1,9 @@
 import { Knex } from 'knex'
 
 interface CreatePaymentRequest {
-  userId: number
+  userId: string
   month: string
-  receiptUrl: string
+  receiptUrl?: string
 }
 
 export class CreatePaymentService {

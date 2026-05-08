@@ -9,13 +9,20 @@ export default {
       extension: 'ts',
       directory: './src/database/migrations',
     },
+    seeds: {
+      extension: 'ts',
+      directory: './src/database/seeds',
+    },
   },
 
   production: {
     client: 'postgresql',
-    connection: process.env.DATABASE_URL,
+    connection: process.env.DATABASE_URL as string,
     migrations: {
       directory: './src/database/migrations',
+    },
+    seeds: {
+      directory: './src/database/seeds',
     },
   },
 }

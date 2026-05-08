@@ -1,4 +1,4 @@
-import { FastifyReply, FastifyRequest } from 'fastify'
+import type { FastifyReply, FastifyRequest } from 'fastify'
 
 export async function verifyJWT(request: FastifyRequest, reply: FastifyReply) {
   try {
@@ -12,11 +12,11 @@ export async function verifyJWT(request: FastifyRequest, reply: FastifyReply) {
 }
 
 // Middleware extra: Só deixa passar se for Admin
-export async function verifyUserRole(
+export function verifyUserRole(
   roleToVerify: 'admin' | 'mensalista' | 'diarista',
 ) {
   return async (request: FastifyRequest, reply: FastifyReply) => {
-    const { role } = request.user as { role: string }
+    const { role } = request.user
 
     if (role !== roleToVerify) {
       return reply
